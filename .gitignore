@@ -1,0 +1,112 @@
+# ==========================================
+# Operating System & Filesystem
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.tmp
+*.temp
+*.bak
+
+# Temporary Office / Word / Excel lock files (e.g. ~$report.docx)
+~$*
+
+# ==========================================
+# Documentation & Binary Reports Exports
+# ==========================================
+docs/
+*.docx
+*.pdf
+*.xlsx
+
+# ==========================================
+# IDEs & Code Editors
+# ==========================================
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.sublime-workspace
+*.sublime-project
+*.swp
+*.swo
+
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.cert
+*.pfx
+
+# ==========================================
+# Python & Backend (FastAPI / Motor)
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing & Linting
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Databases & Logs
+*.log
+logs/
+*.sqlite
+*.sqlite3
+*.db
+
+# Temporary scratch scripts (keep send_test_zalo.py utility)
+backend/app/scratch/*
+!backend/app/scratch/send_test_zalo.py
+scratch/
+
+# Local media uploads & fallback storage (preserve dir via .gitkeep)
+backend/static/uploads/*
+!backend/static/uploads/.gitkeep
+static/uploads/*
+!static/uploads/.gitkeep
+uploads/
+
+# ==========================================
+# Node.js & Frontend (React / Vite)
+# ==========================================
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+.eslintcache
+
+# Package manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+backend/obesystems-4aa4eddcc932.json

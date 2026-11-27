@@ -1,0 +1,258 @@
+@import "tailwindcss";
+@source "../index.html";
+@source "./**/*.{ts,tsx,js,jsx}";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background-color: #fafafa;
+  color: #09090b;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  background-color: #09090b;
+  color: #fafafa;
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.45);
+}
+
+/* Subtle card styling */
+.monochrome-card {
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .monochrome-card {
+  background-color: #121215;
+  border: 1px solid #27272a;
+}
+
+.monochrome-card:hover {
+  border-color: #a1a1aa;
+}
+
+.dark .monochrome-card:hover {
+  border-color: #3f3f46;
+}
+
+/* ==========================================================================
+   HIGH-CONTRAST DARK MODE OVERRIDES (Prevents sunken/washed-out text & cards)
+   ========================================================================== */
+
+.dark .ant-typography,
+.dark .ant-typography h1,
+.dark .ant-typography h2,
+.dark .ant-typography h3,
+.dark .ant-typography h4,
+.dark .ant-typography h5 {
+  color: #ffffff !important;
+}
+
+.dark .ant-typography-secondary,
+.dark .ant-typography.ant-typography-secondary {
+  color: #d4d4d8 !important; /* Zinc-300: crisp & highly legible */
+}
+
+.dark .ant-card,
+.dark .ant-card-body {
+  background-color: #121215 !important;
+  border-color: #27272a !important;
+  color: #f4f4f5 !important;
+}
+
+.dark .ant-card-head {
+  border-bottom-color: #27272a !important;
+  color: #ffffff !important;
+}
+
+.dark .ant-table {
+  background-color: #121215 !important;
+  color: #f4f4f5 !important;
+}
+
+.dark .ant-table-thead > tr > th {
+  background-color: #18181b !important;
+  color: #ffffff !important;
+  border-bottom-color: #27272a !important;
+}
+
+.dark .ant-table-tbody > tr > td {
+  border-bottom-color: #1f1f23 !important;
+  color: #f4f4f5 !important;
+}
+
+.dark .ant-table-tbody > tr:hover > td {
+  background-color: #1c1c21 !important;
+}
+
+.dark .ant-modal-content,
+.dark .ant-modal-header {
+  background-color: #121215 !important;
+  color: #f4f4f5 !important;
+}
+
+.dark .ant-modal-title {
+  color: #ffffff !important;
+}
+
+.dark .ant-input,
+.dark .ant-input-affix-wrapper,
+.dark .ant-input-password,
+.dark .ant-select-selector {
+  background-color: #18181b !important;
+  border-color: #27272a !important;
+  color: #f4f4f5 !important;
+}
+
+.dark .ant-input::placeholder,
+.dark .ant-input-affix-wrapper input::placeholder {
+  color: #71717a !important;
+}
+
+.dark .ant-empty-description {
+  color: #a1a1aa !important;
+}
+
+.dark .ant-tabs-nav {
+  border-bottom-color: #27272a !important;
+}
+
+.dark .ant-tabs-tab {
+  color: #a1a1aa !important;
+}
+
+.dark .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #3b82f6 !important;
+  font-weight: 600;
+}
+
+.dark .ant-pagination-item {
+  background-color: #18181b !important;
+  border-color: #27272a !important;
+}
+
+.dark .ant-pagination-item a {
+  color: #d4d4d8 !important;
+}
+
+.dark .ant-pagination-item-active {
+  border-color: #3b82f6 !important;
+  background-color: rgba(59, 130, 246, 0.15) !important;
+}
+
+.dark .ant-pagination-item-active a {
+  color: #60a5fa !important;
+}
+
+/* Fixes for legacy inline background/text styles in Dark Mode */
+.dark [style*="background: #f5f5f5"],
+.dark [style*="background:#f5f5f5"],
+.dark [style*="background-color: #fafafa"],
+.dark [style*="background-color:#fafafa"],
+.dark [style*="background: #f0f0f0"],
+.dark [style*="background:#f0f0f0"],
+.dark [style*="background: rgb(245, 245, 245)"] {
+  background-color: #18181b !important;
+  color: #f4f4f5 !important;
+}
+
+.dark [style*="background: #fff"],
+.dark [style*="background:#fff"],
+.dark [style*="background-color: #fff"],
+.dark [style*="background-color:#fff"],
+.dark [style*="background: white"],
+.dark [style*="background-color: white"],
+.dark [style*="rgb(255, 255, 255)"],
+.dark [style*="rgb(255,255,255)"] {
+  background-color: #121215 !important;
+  color: #f4f4f5 !important;
+}
+
+.dark .ant-table-wrapper,
+.dark .ant-table,
+.dark .ant-table-container,
+.dark .ant-table-content,
+.dark .ant-table-pagination,
+.dark .ant-table-pagination.ant-pagination,
+.dark .ant-spin-nested-loading,
+.dark .ant-spin-container,
+.dark .ant-pagination {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+.dark .ant-table-footer {
+  background-color: #121215 !important;
+  color: #f4f4f5 !important;
+}
+
+.dark [style*="border: 1px solid #f0f0f0"],
+.dark [style*="border:1px solid #f0f0f0"],
+.dark [style*="border: 1px solid #e8e8e8"],
+.dark [style*="border:1px solid #e8e8e8"] {
+  border-color: #27272a !important;
+}
+
+.dark [style*="color: #888"],
+.dark [style*="color:#888"],
+.dark [style*="color: #8c8c8c"],
+.dark [style*="color:#8c8c8c"],
+.dark [style*="color: rgb(136, 136, 136)"] {
+  color: #a1a1aa !important;
+}
+
+.dark [style*="background: #e6f7ff"],
+.dark [style*="background:#e6f7ff"] {
+  background-color: rgba(59, 130, 246, 0.15) !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+  color: #93c5fd !important;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS IMPROVEMENTS
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .ant-picker-range {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .ant-space {
+    width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+  .ant-space-item {
+    max-width: 100% !important;
+  }
+  .ant-table-wrapper {
+    overflow-x: auto !important;
+  }
+}

@@ -1,0 +1,56 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: rp-backend
+    extra_hosts:
+      - "api-auth.aisteamx.edu.vn:104.21.3.41"
+      - "api-auth.s4h.edu.vn:104.21.2.166"
+    env_file:
+      - ./backend/.env.local
+    volumes:
+      - ./backend/static:/app/static
+    networks:
+      - rp-network
+      - nginx_proxy
+    restart: unless-stopped
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:latest
+    container_name: rp-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - rp-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: rp-frontend
+    extra_hosts:
+      - "api-auth.aisteamx.edu.vn:104.21.3.41"
+      - "api-auth.s4h.edu.vn:104.21.2.166"
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+    depends_on:
+      - backend
+    networks:
+      - rp-network
+      - nginx_proxy
+    restart: unless-stopped
+
+networks:
+  rp-network:
+    driver: bridge
+  nginx_proxy:
+    external: true
+
+volumes:
+  mongo_data:
