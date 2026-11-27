@@ -33,8 +33,12 @@ origins = [
     "http://192.168.20.217:5173", # Network Access
     "http://192.168.254.1:5173",
     "http://192.168.10.1:5173",
+    "https://dms.share4happy.com",
+    "http://dms.share4happy.com",
     "https://dms.talab.io.vn",
     "http://dms.talab.io.vn",
+    "https://dms.s4h.edu.vn",
+    "http://dms.s4h.edu.vn",
 
 ]
 

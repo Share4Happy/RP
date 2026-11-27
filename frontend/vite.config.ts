@@ -10,7 +10,7 @@ export default defineConfig({
   ],
   server: {
     host: true,
-    allowedHosts: ['dms.talab.io.vn'],
+    allowedHosts: ['dms.share4happy.com', 'dms.talab.io.vn', 'dms.s4h.edu.vn'],
     // HMR: Dùng wss:443 khi chạy sau nginx reverse proxy (nếu có VITE_HMR_WSS=true),
     // mặc định khi dev local sẽ tự động dùng ws://localhost:5173
     hmr: process.env.VITE_HMR_WSS === 'true' ? {
